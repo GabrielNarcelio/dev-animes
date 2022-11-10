@@ -1,0 +1,22 @@
+﻿From 5e9d49a3a7209ecc88b3623d40f0a7fa17109d43 Mon Sep 17 00:00:00 2001
+From: Gabriel Narcelio <113542922+GabrielNarcelio@users.noreply.github.com>
+Date: Thu, 10 Nov 2022 12:19:56 -0300
+Subject: [PATCH 1/4] Commit inicial
+
+---
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 README.md
+
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..ab01b83
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,2 @@
++# DevNimes
++Pagina de anime
+-- 
+2.53.0.windows.1
+
+

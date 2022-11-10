@@ -1,0 +1,32 @@
+﻿From 16b03909d6da4349fae4be53848f21ced5b2e645 Mon Sep 17 00:00:00 2001
+From: Gabriel Narcelio <113542922+GabrielNarcelio@users.noreply.github.com>
+Date: Thu, 10 Nov 2022 12:28:13 -0300
+Subject: [PATCH 3/4] Atualiza README.md
+
+---
+ README.md | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index ab01b83..a9817b9 100644
+--- a/README.md
++++ b/README.md
+@@ -1,2 +1,13 @@
+ # DevNimes
+-Pagina de anime
++Pagina de anime para os amantes da cultura assim como eu.
++Criado com HTML e CSS
++
++/* Programas necessarios ${Visual Studio Code} ${e se deseja clonar o projeto basta instalar o git}*/
++
++# Clone este repositório
++$ git clone <https://github.com/GabrielNarcelio/DevNimes.git>
++
++
++* Apos todos os programas devidos instalados.
++Abra a pasta do projeto, SHIFT + Botão direito do mouse, abrir promt de comando aqui.
++Assim que o promt de comando  abrir digite (code .) ira abrir o seu editor botão direito no index.html e escolher a opção Open With Server Live Server
+-- 
+2.53.0.windows.1
+
+

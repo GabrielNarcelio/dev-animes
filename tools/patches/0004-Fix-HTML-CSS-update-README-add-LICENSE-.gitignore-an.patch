@@ -1,0 +1,377 @@
+﻿From e91b8350a8d93d80504e6398c778e8158f12ccff Mon Sep 17 00:00:00 2001
+From: Gabriel Narcelio <gabriel@example.com>
+Date: Fri, 22 May 2026 22:49:30 -0300
+Subject: [PATCH 4/4] Fix HTML/CSS, update README, add LICENSE, .gitignore and
+ search script
+
+---
+ .gitignore          | 16 +++++++++++
+ LICENSE             | 21 +++++++++++++++
+ README.md           | 48 +++++++++++++++++++++++++++------
+ assets/js/script.js | 14 ++++++++++
+ index.html          | 65 ++++++++++++++++++++++++---------------------
+ style.css           | 33 ++++++++++++-----------
+ 6 files changed, 143 insertions(+), 54 deletions(-)
+ create mode 100644 .gitignore
+ create mode 100644 LICENSE
+ create mode 100644 assets/js/script.js
+
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..6f50b3c
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,16 @@
++# Node
++node_modules/
++
++# VS Code
++.vscode/
++
++# OS
++Thumbs.db
++ehthumbs.db
++Desktop.ini
++
++# archives
++*.rar
++
++# Mac
++.DS_Store
+diff --git a/LICENSE b/LICENSE
+new file mode 100644
+index 0000000..967c0ae
+--- /dev/null
++++ b/LICENSE
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2026 GabrielNarcelio
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+diff --git a/README.md b/README.md
+index a9817b9..5fab706 100644
+--- a/README.md
++++ b/README.md
+@@ -1,13 +1,45 @@
+ # DevNimes
+-Pagina de anime para os amantes da cultura assim como eu.
+-Criado com HTML e CSS
+ 
+-/* Programas necessarios ${Visual Studio Code} ${e se deseja clonar o projeto basta instalar o git}*/
++DevNimes é um catálogo simples de animes criado como projeto estudantil (ADS). Foi construído com HTML, CSS e um pequeno JavaScript para interação básica.
+ 
+-# Clone este repositório
+-$ git clone <https://github.com/GabrielNarcelio/DevNimes.git>
++## Recursos
+ 
++- Layout responsivo usando CSS Grid
++- Busca simples no front-end
++- Estrutura organizada para fácil manutenção
+ 
+-* Apos todos os programas devidos instalados.
+-Abra a pasta do projeto, SHIFT + Botão direito do mouse, abrir promt de comando aqui.
+-Assim que o promt de comando  abrir digite (code .) ira abrir o seu editor botão direito no index.html e escolher a opção Open With Server Live Server
++## Estrutura do repositório
++
++- `index.html` — página principal
++- `style.css` — estilos principais
++- `assets/js/script.js` — scripts de interação
++- `imagens/` ou `imagens.rar` — imagens de capa (extraia se necessário)
++
++## Como executar
++
++1. Clone o repositório:
++
++```bash
++git clone https://github.com/GabrielNarcelio/DevNimes.git
++cd DevNimes
++```
++
++2. Abra o projeto no VS Code e use Live Server, ou abra `index.html` diretamente no navegador.
++
++```bash
++code .
++# abra index.html no navegador ou use Live Server
++```
++
++## Contribuição
++
++- Extraia `imagens.rar` para a pasta `imagens/` se as capas não aparecerem.
++- Faça fork, crie uma branch, implemente melhorias e abra um pull request.
++
++## Licença
++
++Este projeto está sob a licença MIT — veja o arquivo `LICENSE`.
++
++## Contato
++
++https://github.com/GabrielNarcelio
+diff --git a/assets/js/script.js b/assets/js/script.js
+new file mode 100644
+index 0000000..1489ae2
+--- /dev/null
++++ b/assets/js/script.js
+@@ -0,0 +1,14 @@
++// script básico: filtro de busca para os cards
++document.addEventListener('DOMContentLoaded', function () {
++  const input = document.getElementById('procura');
++  const cards = Array.from(document.querySelectorAll('main .card'));
++
++  if (!input) return;
++  input.addEventListener('input', function () {
++    const q = input.value.trim().toLowerCase();
++    cards.forEach(card => {
++      const title = card.querySelector('h2')?.textContent.toLowerCase() || '';
++      card.style.display = title.includes(q) ? '' : 'none';
++    });
++  });
++});
+diff --git a/index.html b/index.html
+index 253757d..ea41e5d 100644
+--- a/index.html
++++ b/index.html
+@@ -6,6 +6,8 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     
+     <link rel="stylesheet" href="style.css">
++    <meta name="description" content="DevNimes — página de catálogo de animes feita como projeto estudantil.">
++    <link rel="icon" href="imagens/favicon.ico">
+     
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+@@ -17,99 +19,102 @@
+ </head>
+ <body>
+     
++    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+     <header>
+-            <a href="#"><img src="/imagens/devnimeslogo.png" alt="logo" class="logo" ></a>
+-            <div>
+-                <input type="search" name="Seaqrch here" id="procura" placeholder="   Procure seu anime!" >
+-                    <a href="">
+-                        <span>
+-                        <img src="/imagens/icons8-naruto-48.png" alt="" class="login">
+-                        <h3 class="naruto">Login</h3> 
+-                        </span>
+-                    </a>
+-                     
+-                
+-            </div>
+-
++        <a href="#" class="brand"><img src="imagens/devnimeslogo.png" alt="Logo DevNimes" class="logo"></a>
++        <nav aria-label="principal">
++            <form role="search" class="search-form" onsubmit="return false;">
++                <label for="procura" class="visually-hidden">Pesquisar animes</label>
++                <input type="search" name="q" id="procura" placeholder="Procure seu anime" aria-label="Pesquisar animes">
++            </form>
++        </nav>
++        <div class="auth">
++            <a href="#" class="login-link">
++                <img src="imagens/icons8-naruto-48.png" alt="ícone de login" class="login">
++                <span class="naruto">Login</span>
++            </a>
++        </div>
+     </header>
+-   <div class="page" > 
+-        <main>
++   <div class="page"> 
++       <main id="main">
+             <div class="card">
+-                <img src="/imagens/Dragonball.png" alt="template" class="folder" >
++                <img src="imagens/Dragonball.png" alt="Capa DragonBall" class="folder" >
+                 <h2 >DragonBall</h2>
+             </div>
+             
+             <div class="card">
+-                <img src="/imagens/death-note.png" alt="template" class="folder" >
++                <img src="imagens/death-note.png" alt="Capa Death Note" class="folder" >
+                 <h2 >Death Note</h2>
+             </div>
+ 
+             <div class="card">
+-                <img src="/imagens/goblin-slayer.png" alt="template" class="folder" >
++                <img src="imagens/goblin-slayer.png" alt="Capa Goblin Slayer" class="folder" >
+                 <h2 >Goblin Slayer</h2>
+             </div>
+ 
+             <div class="card">
+-                <img src="/imagens/hunter-x-hunter.png" alt="template" class="folder" >
++                <img src="imagens/hunter-x-hunter.png" alt="Capa Hunter X Hunter" class="folder" >
+                 <h2 >Hunter X Hunter</h2>
+             </div>
+ 
+             <div class="card">
+-                <img src="/imagens/naruto-classico.png" alt="template" class="folder" >
++                <img src="imagens/naruto-classico.png" alt="Capa Naruto" class="folder" >
+                 <h2 >Naruto</h2>
+             </div>
+ 
+             <div class="card">
+-                <img src="/imagens/spy-x-family.png" alt="template" class="folder" >
++                <img src="imagens/spy-x-family.png" alt="Capa Spy x Family" class="folder" >
+                 <h2 >Spy x Family</h2>
+             </div>
+ 
+             <div class="card">
+-                <img src="/imagens/one-piece.png" alt="template" class="folder" >
++                <img src="imagens/one-piece.png" alt="Capa One Piece" class="folder" >
+                 <h2 >One Piece</h2>
+             </div>
+             
+             <div class="card">
+-                <img src="/imagens/pokemon.png" alt="template" class="folder" >
++                <img src="imagens/pokemon.png" alt="Capa Pokemon" class="folder" >
+                 <h2>Pokemon</h2>
+             </div>
+             
+             <div class="card">
+-                <img src="/imagens/tokyo-revengers.png" alt="template" class="folder" >
++                <img src="imagens/tokyo-revengers.png" alt="Capa Tokyo Revengers" class="folder" >
+                 <h2 >Tokyo Revengers</h2>
+             </div>
+ 
+             <div class="card">
+-                <img src="/imagens/tokyo-ghoulre.png" alt="template" class="folder" >
++                <img src="imagens/tokyo-ghoulre.png" alt="Capa Tokyo Ghoul" class="folder" >
+                 <h2 >Tokio Ghoul</h2>
+             </div>
+             
+             <div class="card">
+-                <img src="/imagens/sword-art-online-.png" alt="template" class="folder" >
++                <img src="imagens/sword-art-online-.png" alt="Capa Sword Art Online" class="folder" >
+                 <h2 >Sord Art Online</h2>
+             </div>
+             
+             <div class="card">
+-                <img src="/imagens/bleach.png" alt="template" class="folder" >
++                <img src="imagens/bleach.png" alt="Capa Bleach" class="folder" >
+                 <h2 >Bleach</h2>
+             </div>
+             
+             <div class="card">
+-                <img src="/imagens/sailor-moon-crystal.png" alt="template" class="folder" >
++                <img src="imagens/sailor-moon-crystal.png" alt="Capa Sailor Moon" class="folder" >
+                 <h2 >Sailor Moon</h2>
+             </div>
+             
+             <div class="card">
+-                <img src="/imagens/fairy-tail-dublado.png" alt="template" class="folder" >
++                <img src="imagens/fairy-tail-dublado.png" alt="Capa Fairy Tail" class="folder" >
+                 <h2 >Fairy Tail</h2>
+             </div>
+             
+             <div class="card">
+-                <img src="/imagens/boku-no-hero-academia-3.png" alt="template" class="folder" >
++                <img src="imagens/boku-no-hero-academia-3.png" alt="Capa Boku no Hero" class="folder" >
+                 <h2 >Boku no Hero</h2>
+             </div>
+         </main>
+     </div>
++    <script src="assets/js/script.js"></script>
++    </div>
+     
+     <footer>   
+         <div class="footer">
+diff --git a/style.css b/style.css
+index c26b122..c161b9a 100644
+--- a/style.css
++++ b/style.css
+@@ -3,8 +3,8 @@
+     padding: 0;
+ }
+ :root {
+-    font-size:62,5%;
+-    --ff-titulo:'Urbanist', 'sans-serif';
++    font-size:62.5%;
++    --ff-titulo: 'Urbanist', 'sans-serif';
+         
+ }
+ .logo {
+@@ -25,6 +25,7 @@ header {
+     height: 8rem;
+     border-bottom: 1px solid #E10000;
+     animation: animacao2 800ms;
++    padding: 0 1rem;
+ }
+ 
+ a {
+@@ -45,11 +46,12 @@ a {
+      
+ }
+ main  {
+-   display: grid;
+-   gap: 2rem;
+-   margin: 34px;
+-   justify-content: space-between;
+-    animation: animacao2 700ms
++    display: grid;
++    gap: 1.5rem;
++    margin: 1.5rem;
++    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
++    align-items: start;
++    animation: animacao2 700ms;
+ 
+ }
+ 
+@@ -69,7 +71,8 @@ main div:hover {
+     
+     
+ }
+-botao:hover{
++/* botão classe */
++.botao:hover{
+     color: #BF610A;
+ }
+ 
+@@ -116,16 +119,14 @@ h3 {
+     font-family: var(--ff-titulo);
+ }
+ 
+-@media   {
+-    main{
+-        grid-template-areas:"A B C D E "
+-        "F G H I J" ;
+-    }
+-
++@media (max-width: 600px) {
++    #procura { width: calc(100% - 2rem); margin-left: 0; }
++    .logo { width: 10rem; height: auto; }
++    .naruto { margin-left: auto; }
+ }
+ @keyframes animacao{
+     100% {
+-        opacity: 15;
++        opacity: 1;
+         transform: translateX(10px);
+     }
+     0% {
+@@ -141,7 +142,7 @@ h3 {
+     }
+     
+     100% {
+-        opacity: 15;
++        opacity: 1;
+         transform: translateY(1px);        
+     }
+     
+-- 
+2.53.0.windows.1
+
+
