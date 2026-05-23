@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <link rel="stylesheet" href="style.css">
+    <meta name="description" content="DevNimes — página de catálogo de animes feita como projeto estudantil.">
+    <link rel="icon" href="imagens/favicon.ico">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,98 +19,101 @@
 </head>
 <body>
     
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
     <header>
-            <a href="#"><img src="/imagens/devnimeslogo.png" alt="logo" class="logo" ></a>
-            <div>
-                <input type="search" name="Seaqrch here" id="procura" placeholder="   Procure seu anime!" >
-                    <a href="">
-                        <span>
-                        <img src="/imagens/icons8-naruto-48.png" alt="" class="login">
-                        <h3 class="naruto">Login</h3> 
-                        </span>
-                    </a>
-                     
-                
-            </div>
-
+        <a href="#" class="brand"><img src="imagens/devnimeslogo.png" alt="Logo DevNimes" class="logo"></a>
+        <nav aria-label="principal">
+            <form role="search" class="search-form" onsubmit="return false;">
+                <label for="procura" class="visually-hidden">Pesquisar animes</label>
+                <input type="search" name="q" id="procura" placeholder="Procure seu anime" aria-label="Pesquisar animes">
+            </form>
+        </nav>
+        <div class="auth">
+            <a href="#" class="login-link">
+                <img src="imagens/icons8-naruto-48.png" alt="ícone de login" class="login">
+                <span class="naruto">Login</span>
+            </a>
+        </div>
     </header>
-   <div class="page" > 
-        <main>
+   <div class="page"> 
+       <main id="main">
             <div class="card">
-                <img src="/imagens/Dragonball.png" alt="template" class="folder" >
+                <img src="imagens/Dragonball.png" alt="Capa DragonBall" class="folder" >
                 <h2 >DragonBall</h2>
             </div>
             
             <div class="card">
-                <img src="/imagens/death-note.png" alt="template" class="folder" >
+                <img src="imagens/death-note.png" alt="Capa Death Note" class="folder" >
                 <h2 >Death Note</h2>
             </div>
 
             <div class="card">
-                <img src="/imagens/goblin-slayer.png" alt="template" class="folder" >
+                <img src="imagens/goblin-slayer.png" alt="Capa Goblin Slayer" class="folder" >
                 <h2 >Goblin Slayer</h2>
             </div>
 
             <div class="card">
-                <img src="/imagens/hunter-x-hunter.png" alt="template" class="folder" >
+                <img src="imagens/hunter-x-hunter.png" alt="Capa Hunter X Hunter" class="folder" >
                 <h2 >Hunter X Hunter</h2>
             </div>
 
             <div class="card">
-                <img src="/imagens/naruto-classico.png" alt="template" class="folder" >
+                <img src="imagens/naruto-classico.png" alt="Capa Naruto" class="folder" >
                 <h2 >Naruto</h2>
             </div>
 
             <div class="card">
-                <img src="/imagens/spy-x-family.png" alt="template" class="folder" >
+                <img src="imagens/spy-x-family.png" alt="Capa Spy x Family" class="folder" >
                 <h2 >Spy x Family</h2>
             </div>
 
             <div class="card">
-                <img src="/imagens/one-piece.png" alt="template" class="folder" >
+                <img src="imagens/one-piece.png" alt="Capa One Piece" class="folder" >
                 <h2 >One Piece</h2>
             </div>
             
             <div class="card">
-                <img src="/imagens/pokemon.png" alt="template" class="folder" >
+                <img src="imagens/pokemon.png" alt="Capa Pokemon" class="folder" >
                 <h2>Pokemon</h2>
             </div>
             
             <div class="card">
-                <img src="/imagens/tokyo-revengers.png" alt="template" class="folder" >
+                <img src="imagens/tokyo-revengers.png" alt="Capa Tokyo Revengers" class="folder" >
                 <h2 >Tokyo Revengers</h2>
             </div>
 
             <div class="card">
-                <img src="/imagens/tokyo-ghoulre.png" alt="template" class="folder" >
+                <img src="imagens/tokyo-ghoulre.png" alt="Capa Tokyo Ghoul" class="folder" >
                 <h2 >Tokio Ghoul</h2>
             </div>
             
             <div class="card">
-                <img src="/imagens/sword-art-online-.png" alt="template" class="folder" >
+                <img src="imagens/sword-art-online-.png" alt="Capa Sword Art Online" class="folder" >
                 <h2 >Sord Art Online</h2>
             </div>
             
             <div class="card">
-                <img src="/imagens/bleach.png" alt="template" class="folder" >
+                <img src="imagens/bleach.png" alt="Capa Bleach" class="folder" >
                 <h2 >Bleach</h2>
             </div>
             
             <div class="card">
-                <img src="/imagens/sailor-moon-crystal.png" alt="template" class="folder" >
+                <img src="imagens/sailor-moon-crystal.png" alt="Capa Sailor Moon" class="folder" >
                 <h2 >Sailor Moon</h2>
             </div>
             
             <div class="card">
-                <img src="/imagens/fairy-tail-dublado.png" alt="template" class="folder" >
+                <img src="imagens/fairy-tail-dublado.png" alt="Capa Fairy Tail" class="folder" >
                 <h2 >Fairy Tail</h2>
             </div>
             
             <div class="card">
-                <img src="/imagens/boku-no-hero-academia-3.png" alt="template" class="folder" >
+                <img src="imagens/boku-no-hero-academia-3.png" alt="Capa Boku no Hero" class="folder" >
                 <h2 >Boku no Hero</h2>
             </div>
         </main>
+    </div>
+    <script src="assets/js/script.js"></script>
     </div>
     
     <footer>   

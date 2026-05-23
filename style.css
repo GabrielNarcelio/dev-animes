@@ -3,8 +3,8 @@
     padding: 0;
 }
 :root {
-    font-size:62,5%;
-    --ff-titulo:'Urbanist', 'sans-serif';
+    font-size:62.5%;
+    --ff-titulo: 'Urbanist', 'sans-serif';
         
 }
 .logo {
@@ -25,6 +25,7 @@ header {
     height: 8rem;
     border-bottom: 1px solid #E10000;
     animation: animacao2 800ms;
+    padding: 0 1rem;
 }
 
 a {
@@ -45,11 +46,12 @@ a {
      
 }
 main  {
-   display: grid;
-   gap: 2rem;
-   margin: 34px;
-   justify-content: space-between;
-    animation: animacao2 700ms
+    display: grid;
+    gap: 1.5rem;
+    margin: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    align-items: start;
+    animation: animacao2 700ms;
 
 }
 
@@ -69,7 +71,8 @@ main div:hover {
     
     
 }
-botao:hover{
+/* botão classe */
+.botao:hover{
     color: #BF610A;
 }
 
@@ -116,16 +119,14 @@ h3 {
     font-family: var(--ff-titulo);
 }
 
-@media   {
-    main{
-        grid-template-areas:"A B C D E "
-        "F G H I J" ;
-    }
-
+@media (max-width: 600px) {
+    #procura { width: calc(100% - 2rem); margin-left: 0; }
+    .logo { width: 10rem; height: auto; }
+    .naruto { margin-left: auto; }
 }
 @keyframes animacao{
     100% {
-        opacity: 15;
+        opacity: 1;
         transform: translateX(10px);
     }
     0% {
@@ -141,7 +142,7 @@ h3 {
     }
     
     100% {
-        opacity: 15;
+        opacity: 1;
         transform: translateY(1px);        
     }
     
