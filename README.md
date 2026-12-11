@@ -1,6 +1,6 @@
 # DevNimes
 
-DevNimes é um catálogo simples de animes criado como projeto estudantil (ADS). Foi construído com HTML, CSS e um pequeno JavaScript para interação básica.
+Catálogo simples de animes, criado como projeto de estudo (ADS). Foi construído com HTML, CSS e um pequeno JavaScript para interação básica.
 
 ## Recursos
 
@@ -8,33 +8,28 @@ DevNimes é um catálogo simples de animes criado como projeto estudantil (ADS).
 - Busca simples no front-end
 - Estrutura organizada para fácil manutenção
 
-## Estrutura do repositório
+## Tecnologias
 
-- `index.html` — página principal
-- `style.css` — estilos principais
-- `assets/js/script.js` — scripts de interação
-- `imagens/` ou `imagens.rar` — imagens de capa (extraia se necessário)
+- HTML
+- CSS
+- JavaScript
 
 ## Como executar
 
-1. Clone o repositório:
+1. Extraia `imagens.rar` para a pasta `imagens/` se as capas não aparecerem.
+2. Abra `index.html` diretamente no navegador, ou abra o projeto no VS Code e use o Live Server.
 
 ```bash
 git clone https://github.com/GabrielNarcelio/DevNimes.git
 cd DevNimes
 ```
 
-2. Abra o projeto no VS Code e use Live Server, ou abra `index.html` diretamente no navegador.
+## Estrutura
 
-```bash
-code .
-# abra index.html no navegador ou use Live Server
-```
-
-## Contribuição
-
-- Extraia `imagens.rar` para a pasta `imagens/` se as capas não aparecerem.
-- Faça fork, crie uma branch, implemente melhorias e abra um pull request.
+- `index.html` — página principal
+- `style.css` — estilos principais
+- `assets/js/script.js` — scripts de interação
+- `imagens.rar` — imagens de capa (extraia se necessário)
 
 ## Licença
 
